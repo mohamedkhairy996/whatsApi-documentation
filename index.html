@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توثيق واجهة برمجة تطبيقات واتساب | WhatsApp API Documentation</title>
+    <style>
+        :root {
+            --primary-color: #00a884; /* WhatsApp Green */
+            --secondary-color: #075e54;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --code-bg: #1e1e1e;
+            --code-text: #d4d4d4;
+            --border-color: #e0e0e0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--secondary-color);
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .meta-info {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            border-right: 4px solid var(--primary-color);
+            padding-right: 15px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+        }
+
+        h3 {
+            color: #444;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        .endpoint-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .endpoint-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+        }
+
+        .method-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.85em;
+            margin-left: 10px;
+            font-family: monospace;
+        }
+
+        .post { background-color: #28a745; color: white; }
+        .get { background-color: #007bff; color: white; }
+
+        .endpoint-path {
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 1.1em;
+            color: #333;
+            font-weight: 600;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: right;
+        }
+
+        th {
+            background-color: #f1f3f5;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            direction: ltr;
+            text-align: left;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background-color: #f1f3f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #d63384;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .note {
+            background-color: #e7f5ff;
+            border-right: 4px solid #339af0;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+
+        .error-table td:first-child {
+            font-family: monospace;
+            color: #dc3545;
+            font-weight: bold;
+            direction: ltr;
+            text-align: center;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; max-width: 100%; padding: 20px; }
+            .endpoint-card { break-inside: avoid; border: 1px solid #ccc; }
+            pre { background-color: #f5f5f5; color: #333; border: 1px solid #ddd; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>توثيق واجهة برمجة تطبيقات واتساب</h1>
+        <p class="meta-info">WhatsApp Bulk Messaging API Documentation | الإصدار 1.0 | يونيو 2026</p>
+        <p class="meta-info" dir="ltr">Base URL: <code>https://your-domain.com/api/whatsapp</code></p>
+    </header>
+
+    <section>
+        <h2>1. نظرة عامة | Overview</h2>
+        <p>توفر هذه الواجهة نقاط نهاية (Endpoints) شاملة لإدارة رسائل واتساب، بما في ذلك المصادقة، إنشاء رمز QR للاتصال، التحقق من حالة الاتصال، وإرسال الرسائل النصية والوسائط بشكل فردي أو جماعي.</p>
+        <div class="note">
+            <strong>ملاحظة أمنية:</strong> جميع الطلبات (ما عدا تسجيل الدخول) تتطلب تمرير <code>token</code> صالح تم الحصول عليه من عملية تسجيل الدخول.
+        </div>
+    </section>
+
+    <section>
+        <h2>2. نقاط النهاية | Endpoints</h2>
+
+        <!-- Login -->
+        <div class="endpoint-card">
+            <h3><span class="method-badge post">POST</span> <span class="endpoint-path">/api/whatsapp/login</span></h3>
+            <p>المصادقة والحصول على رمز الوصول (Token) لعمليات واتساب.</p>
+            
+            <h4>جسم الطلب | Request Body</h4>
+            <pre><code>{
+  "email": "user@example.com",
+  "password": "your_secure_password"
+}</code></pre>
+
+            <h4>استجابة النجاح | Success Response (200 OK)</h4>
+            <pre><code>{
+  "success": true,
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "tokenType": "Bearer",
+  "expiresInDays": 7,
+  "clientId": "cli_f4ce6c45749e447581a99a30f0486667",
+  "clientName": "mohamed",
+  "status": "instance_started"
+}</code></pre>
+        </div>
+
+        <!-- Status -->
+        <div class="endpoint-card">
+            <h3><span class="method-badge post">POST</span> <span class="endpoint-path">/api/whatsapp/status</span></h3>
+            <p>التحقق مما إذا كانت نسخة واتساب متصلة وجاهزة لإرسال الرسائل.</p>
+            
+            <h4>جسم الطلب | Request Body</h4>
+            <pre><code>{
+  "token": "your_bearer_token_here"
+}</code></pre>
+
+            <h4>استجابة النجاح | Success Response (200 OK)</h4>
+            <pre><code>{
+  "success": true,
+  "instanceId": "8b018f5872c04e9897430ee295a5eae2",
+  "ready": true,
+  "status": "ready",
+  "state": "CONNECTED",
+  "lastError": "",
+  "reconnecting": false,
+  "lastReadyAt": "2026-06-14T12:17:00.837Z"
+}</code></pre>
+        </div>
+
+        <!-- QR Code Text -->
+        <div class="endpoint-card">
+            <h3><span class="method-badge post">POST</span> <span class="endpoint-path">/api/whatsapp/qr</span></h3>
+            <p>الحصول على رمز QR كنص (Base64) لمسحه ضوئياً عبر تطبيق واتساب على الهاتف.</p>
+            
+            <h4>جسم الطلب | Request Body</h4>
+            <pre><code>{
+  "token": "your_bearer_token_here"
+}</code></pre>
+
+            <h4>استجابة النجاح | Success Response (200 OK)</h4>
+            <pre><code>{
+  "success": true,
+  "instanceId": "e5dfb5c5f589462ca5eee236cd5f9190",
+  "qrCode": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...",
+  "ready": false,
+  "lastError": ""
+}</code></pre>
+        </div>
+
+        <!-- QR Code Image -->
+        <div class="endpoint-card">
+            <h3><span class="method-badge post">POST</span> <span class="endpoint-path">/api/whatsapp/qr-image</span></h3>
+            <p>الحصول على رمز QR كملف صورة PNG مباشرة لعرضه في المتصفح.</p>
+            <h4>جسم الطلب | Request Body</h4>
+            <pre><code>{
+  "token": "your_bearer_token_here"
+}</code></pre>
+            <div class="note">
+                <strong>طريقة الاستخدام في HTML:</strong><br>
+                <code dir="ltr">&lt;img src="https://your-domain.com/api/whatsapp/qr-image" alt="QR Code" /&gt;</code>
+            </div>
+        </div>
+
+        <!-- Send Message -->
+        <div class="endpoint-card">
+            <h3><span class="method-badge post">POST</span> <span class="endpoint-path">/api/whatsapp/send</span></h3>
+            <p>إرسال رسالة نصية إلى رقم هاتف واحد.</p>
+            
+            <h4>جسم الطلب | Request Body</h4>
+            <pre><code>{
+  "token": "your_bearer_token_here",
+  "payload": {
+    "phone": "0123456789",
+    "message": "مرحباً، هذه رسالة تجريبية من واجهة برمجة التطبيقات!"
+  }
+}</code></pre>
+
+            <h4>استجابة النجاح | Success Response (200 OK)</h4>
+            <pre><code>{
+  "success": true,
+  "message": "تم إرسال الرسالة"
+}</code></pre>
+        </div>
+
+        <!-- Send QR/Barcode -->
+        <div class="endpoint-card">
+            <h3><span class="method-badge post">POST</span> <span class="endpoint-path">/api/whatsapp/send-qr-barcode</span></h3>
+            <p>إنشاء وإرسال صورة رمز QR أو Barcode إلى رقم هاتف مع نص اختياري.</p>
+            
+            <h4>جسم الطلب | Request Body</h4>
+            <pre><code>{
+  "token": "your_bearer_token_here",
+  "payload": {
+    "phone": "0123456789",
+    "code": "https://example.com/promo",
+    "barcode": 0,
+    "caption": "امسح هذا الرمز للحصول على العرض"
+  }
+}</code></pre>
+            <p><strong>ملاحظة:</strong> اجعل <code>barcode</code> يساوي <code>0</code> لإنشاء QR Code، أو <code>1</code> لإنشاء Barcode خطي.</p>
+        </div>
+
+        <!-- Send Bulk -->
+        <div class="endpoint-card">
+            <h3><span class="method-badge post">POST</span> <span class="endpoint-path">/api/whatsapp/send-bulk</span></h3>
+            <p>إرسال نفس الرسالة النصية إلى قائمة من أرقام الهواتف دفعة واحدة.</p>
+            
+            <h4>جسم الطلب | Request Body</h4>
+            <pre><code>{
+  "token": "your_bearer_token_here",
+  "payload": {
+    "phone": "0123456789,0198765432,0111111111",
+    "message": "عرض خاص لجميع عملائنا الكرام!"
+  }
+}</code></pre>
+            <div class="note">
+                يجب فصل أرقام الهواتف بفاصلة (,) بدون مسافات.
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>3. التحقق من أرقام الهواتف | Phone Validation</h2>
+        <p>تقوم الواجهة تلقائياً بتنظيف والتحقق من أرقام الهواتف المصرية وتحويلها إلى الصيغة الدولية (<code>201xxxxxxxxx</code>).</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>الصيغة المدخلة</th>
+                    <th>النتيجة بعد المعالجة</th>
+                    <th>الحالة</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td dir="ltr">1234567890</td><td dir="ltr">201234567890</td><td>مقبول (يتم إضافة 0 و 20)</td></tr>
+                <tr><td dir="ltr">0123456789</td><td dir="ltr">20123456789</td><td>مقبول (11 رقم، يبدأ بـ 01)</td></tr>
+                <tr><td dir="ltr">20123456789</td><td dir="ltr">20123456789</td><td>مقبول (12 رقم، يبدأ بـ 201)</td></tr>
+                <tr><td dir="ltr">+20123456789</td><td dir="ltr">20123456789</td><td>مقبول (يتم إزالة علامة +)</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>4. معالجة الأخطاء | Error Handling</h2>
+        <p>تُرجع جميع نقاط النهاية الأخطاء بتنسيق موحد:</p>
+        <pre><code>{
+  "success": false,
+  "message": "وصف الخطأ باللغة العربية"
+}</code></pre>
+        
+        <table class="error-table">
+            <thead>
+                <tr>
+                    <th>كود الحالة</th>
+                    <th>رسالة الخطأ</th>
+                    <th>السبب</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>400</td><td>البريد الإلكتروني وكلمة المرور مطلوبان</td><td>حقول تسجيل الدخول فارغة</td></tr>
+                <tr><td>400</td><td>Token مطلوب</td><td>لم يتم تمرير الرمز في الطلب</td></tr>
+                <tr><td>400</td><td>لا توجد رسائل للإرسال</td><td>حقل الرسالة فارغ</td></tr>
+                <tr><td>400</td><td>طول رقم الهاتف غير صحيح</td><td>الرقم لا يتكون من 11 أو 12 أو 13 خانة</td></tr>
+                <tr><td>400</td><td>الرقم يجب أن يبدأ بـ 01</td><td>محاولة إرسال لرقم غير مصري أو غير صالح</td></tr>
+                <tr><td>400</td><td>الحالة الحالية: ready. يرجى تسجيل الدخول أولاً</td><td>محاولة جلب QR بينما الجهاز متصل بالفعل</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>5. أمثلة على الاستخدام | Usage Examples</h2>
+        
+        <h3>JavaScript / Fetch API</h3>
+        <pre><code>async function sendWhatsAppMessage(token, phone, message) {
+  const response = await fetch('https://your-domain.com/api/whatsapp/send', {
+    method: 'POST',
+    headers: { 
+      'Content-Type': 'application/json' 
+    },
+    body: JSON.stringify({
+      token: token,
+      payload: { 
+        phone: phone, 
+        message: message 
+      }
+    })
+  });
+  
+  const data = await response.json();
+  if (data.success) {
+    console.log('✅ تم الإرسال بنجاح');
+  } else {
+    console.error('❌ فشل الإرسال:', data.message);
+  }
+}
+
+// مثال على الاستدعاء
+sendWhatsAppMessage('your_token_here', '0123456789', 'مرحباً من الـ API!');</code></pre>
+
+        <h3>cURL</h3>
+        <pre><code>curl -X POST https://your-domain.com/api/whatsapp/send \
+  -H "Content-Type: application/json" \
+  -d '{
+    "token": "your_token_here",
+    "payload": {
+      "phone": "0123456789",
+      "message": "مرحباً من cURL!"
+    }
+  }'</code></pre>
+    </section>
+
+    <section>
+        <h2>6. أفضل الممارسات | Best Practices</h2>
+        <ul style="margin-right: 20px; line-height: 1.8;">
+            <li><strong>إدارة الرموز (Tokens):</strong> احفظ الـ Token بشكل آمن (مثل localStorage أو Cookies مشفرة) وقم بتحديثه قبل انتهاء صلاحيته (7 أيام).</li>
+            <li><strong>التحقق المسبق:</strong> تحقق من حالة الاتصال (<code>/status</code>) قبل محاولة إرسال رسائل لتجنب الأخطاء.</li>
+            <li><strong>الرسائل الجماعية:</strong> لا ترسل أكثر من 100 رقم في طلب واحد لتجنب ضغط الخادم. استخدم فواصل زمنية بين الدفعات.</li>
+            <li><strong>معالجة الأخطاء:</strong> قم دائماً بفحص قيمة <code>success</code> في الاستجابة وعرض رسالة <code>message</code> للمستخدم في حال الفشل.</li>
+        </ul>
+    </section>
+
+    <footer style="text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid #e0e0e0; color: #888; font-size: 0.9em;">
+        <p>تم إنشاء هذا التوثيق آلياً | WhatsApp Bulk Messaging API &copy; 2026</p>
+    </footer>
+</div>
+
+</body>
+</html>
